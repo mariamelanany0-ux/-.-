@@ -1,0 +1,250 @@
+/* ===== ROOT VARIABLES - لوحة ألوان بني وبيج ===== */
+:root {
+    --primary-brown: #3D2F24;
+    --secondary-brown: #6B5E4F;
+    --beige-light: #F8F4E9;
+    --beige-medium: #E8D5B7;
+    --beige-dark: #D9C2A3;
+    --white: #FFFFFF;
+    --black: #1A1A1A;
+    --gold-accent: #D4A017;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(180deg, var(--beige-light) 0%, var(--beige-medium) 50%, var(--beige-dark) 100%);
+    color: var(--primary-brown);
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ===== HEADER - 3D HOLOGRAPHIC TITLE ===== */
+.header {
+    background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+    padding: 4rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 160, 23, 0.1) 0%, transparent 70%);
+    animation: shimmer 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.cafe-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-accent), #F7DC6F, var(--gold-accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 
+        0 0 40px rgba(212, 160, 23, 0.6),
+        0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: default;
+}
+
+.cafe-title:hover {
+    transform: translateY(-10px) scale(1.02);
+    text-shadow: 
+        0 0 60px rgba(212, 160, 23, 0.8),
+        0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.cafe-subtitle {
+    font-size: 1.4rem;
+    color: var(--white);
+    opacity: 0.95;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.location-badge {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    text-align: center;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.section-title span {
+    display: block;
+}
+
+.section-title .en {
+    font-weight: 400;
+    font-size: 0.7em;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+/* ===== GALLERY SECTION ===== */
+.gallery-section {
+    padding: 6rem 0;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item:hover {
+    transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(61, 47, 36, 0.9), rgba(107, 94, 79, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-overlay i {
+    font-size: 2.5rem;
+    color: var(--gold-accent);
+    filter: drop-shadow(0 0 20px rgba(212, 160, 23, 0.8));
+}
+
+/* ===== MENU SECTIONS ===== */
+.menu-section {
+    padding: 6rem 0;
+}
+
+.drinks-section {
+    background: var(--beige-light);
+}
+
+.food-section {
+    background: var(--beige-medium);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.menu-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.menu-card:hover {
+    transform: translateY(-20px) rotateX(8deg);
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.menu-card:hover .card-image img {
+    transform: scale(1.15);
+}
+
+.card-content {
+    padding: 2rem;
+    text-align: center;
+}
+
+.card-content h3 {
+    font-size: 1.6rem;
+  font-weight
